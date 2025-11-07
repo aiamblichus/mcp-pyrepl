@@ -1,0 +1,59 @@
+[project]
+name = "mcp-pyrepl"
+version = "0.1.0"
+description = "A lightweight Python code interpreter for MCP"
+authors = [{ name = "MCP Team" }]
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp",
+    "pydantic",
+    "ipython",
+    "unique-namer>=1.6.1",
+    "pyzmq>=26.3.0",
+    "matplotlib>=3.10.1",
+    "matplotlib-inline>=0.1.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+markers = ["integration: marks tests as integration tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*", "**/__init__.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "pass",
+    "raise ImportError",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29.5",
+    "mypy>=1.15.0",
+    "pip>=25.0.1",
+    "pytest-asyncio>=0.26.0",
+]
+
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+mcp-pyrepl = "mcp_pyrepl.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_pyrepl"]
